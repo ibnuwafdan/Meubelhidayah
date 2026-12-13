@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Admin - Meubel Hidayah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,23 +29,56 @@
             font-family: 'Outfit', sans-serif;
             background-color: var(--warm-bg);
             color: var(--text-body);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .sidebar {
             width: 220px;
             background: linear-gradient(180deg, #5C3D2E 0%, #7B5A3C 100%);
             height: 100vh;
+            height: 100dvh;
             position: fixed;
             top: 0;
             left: 0;
-            z-index: 1000;
+            z-index: 1050;
             box-shadow: 4px 0 20px rgba(92, 61, 46, 0.15);
             overflow-y: auto;
+            transition: transform 0.3s ease;
         }
 
         .main-content {
             margin-left: 220px;
             min-height: 100vh;
+            min-height: 100dvh;
+            transition: margin-left 0.3s ease;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1040;
+        }
+
+        .sidebar-backdrop.show {
+            display: block;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .top-navbar {
+                padding: 0 16px !important;
+            }
         }
 
         .nav-link {
@@ -140,8 +173,11 @@
 </head>
 <body>
 
+    <!-- Backdrop for mobile sidebar -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleAdminSidebar()"></div>
+
     <!-- Sidebar -->
-    <div class="sidebar d-flex flex-column p-3">
+    <div class="sidebar d-flex flex-column p-3" id="adminSidebar">
         <a href="{{ route('home') }}" class="text-decoration-none mb-4 mt-1 d-flex align-items-center gap-2 text-white">
             <div style="width: 32px; height: 32px; flex-shrink: 0; background: linear-gradient(135deg, var(--gold), var(--accent)); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                 <i class="bi bi-house-door-fill"></i>
@@ -214,7 +250,12 @@
     <!-- Main Content -->
     <div class="main-content">
         <div class="top-navbar">
-            <h5 class="fw-bold mb-0 text-dark">Admin Panel</h5>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-sm d-lg-none border-0 p-1 text-dark" onclick="toggleAdminSidebar()" aria-label="Toggle menu">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+                <h5 class="fw-bold mb-0 text-dark">Admin Panel</h5>
+            </div>
             <div class="d-flex align-items-center gap-3">
                 <span class="fw-medium">{{ Auth::user()->name }}</span>
                 <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold), var(--accent)); color: white; font-weight: bold;">
@@ -245,6 +286,12 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleAdminSidebar() {
+            document.getElementById('adminSidebar').classList.toggle('show');
+            document.getElementById('sidebarBackdrop').classList.toggle('show');
+        }
+    </script>
     @stack('scripts')
 </body>
 </html>

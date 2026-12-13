@@ -2,7 +2,7 @@
 <html lang="id" prefix="og: https://ogp.me/ns#" id="html-root">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     {{-- ===== SEO: Title ===== --}}
     <title>@yield('seo_title', 'Meubel Hidayah') @yield('title')</title>
@@ -130,6 +130,8 @@
             font-family: 'Outfit', sans-serif;
             background-color: var(--warm-bg);
             color: var(--text-body);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
