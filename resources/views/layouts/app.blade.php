@@ -7,6 +7,11 @@
     {{-- ===== SEO: Title ===== --}}
     <title>@yield('seo_title', 'Meubel Hidayah') @yield('title')</title>
 
+    {{-- ===== Favicon ===== --}}
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=2">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}?v=2">
+
     {{-- ===== SEO: Core Meta Tags ===== --}}
     <meta name="description" content="@yield('meta_description', 'Meubel Hidayah – Toko furnitur kayu berkualitas di Surabaya. Temukan koleksi lengkap kursi, meja, lemari, dan set kamar tidur dengan harga terjangkau. Pesan via WhatsApp!')">
     <meta name="keywords" content="@yield('meta_keywords', 'meubel Surabaya, furnitur kayu, toko mebel Surabaya, kursi kayu, meja makan, lemari pakaian, set kamar tidur, Meubel Hidayah, furnitur murah Surabaya, Kalianak')">
