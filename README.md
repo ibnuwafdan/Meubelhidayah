@@ -1,58 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🪑 Meubel Hidayah — E-Commerce & Katalog Furnitur
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web e-commerce dan katalog furnitur modern berbasis **Laravel** untuk **Meubel Hidayah**, dilengkapi dengan manajemen produk, kategori, keranjang belanja, pemesanan, autentikasi Google OAuth, serta panel admin yang responsif untuk desktop maupun mobile (Android & iOS).
 
-## About Laravel
+🌐 **Live Demo:** [meubelhidayah.vercel.app](https://meubelhidayah.vercel.app)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 👤 Pelanggan (Storefront)
+- **Beranda & Katalog Produk**: Penjelajahan produk berdasarkan kategori dengan tampilan responsif.
+- **Detail Produk**: Informasi harga, stok, deskripsi, dan gambar produk.
+- **Keranjang Belanja & Checkout**: Tambah/ubah jumlah item di keranjang hingga konfirmasi pesanan.
+- **Riwayat Pesanan**: Pelanggan dapat memantau status pesanan mereka.
+- **Autentikasi Lengkap**: Registrasi, login, reset password, serta **Login dengan Google (OAuth 2.0)** via Laravel Socialite.
+- **Halaman Informasi**: Halaman *Tentang Kami* dan formulir *Kontak / Pesan Masuk*.
 
-## Learning Laravel
+### 🛠️ Panel Admin
+- **Dashboard Ringkasan**: Statistik ringkas produk, pesanan, dan pesan masuk.
+- **Manajemen Produk & Kategori**: Tambah, edit, dan hapus data produk serta kategori.
+- **Manajemen Pesanan**: Pantau dan kelola status pesanan pelanggan dengan badge notifikasi pesanan baru.
+- **Manajemen Pengguna & Pesan Masuk**: Kelola data pengguna dan baca pesan dari pelanggan.
+- **Pengaturan Toko**: Konfigurasi informasi aplikasi/toko.
+- **Responsive Drawer Sidebar**: Tampilan panel admin otomatis menyesuaikan ukuran layar desktop, tablet, dan mobile.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🧰 Teknologi yang Digunakan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **Backend**: PHP ^8.3, Laravel ^13.17, Laravel Socialite
+- **Frontend**: Blade Templates, Bootstrap 5.3, Bootstrap Icons, Tailwind CSS v4, Vite
+- **Database**: SQLite (pengembangan lokal) / PostgreSQL via Neon (produksi)
+- **Deployment**: Vercel (`vercel-php@0.7.3`)
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🚀 Instalasi Lokal
 
-```bash
-composer require laravel/boost --dev
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/ibnuwafdan/Meubelhidayah.git
+   cd Meubelhidayah
+   ```
 
-php artisan boost:install
-```
+2. **Install dependensi PHP & Node.js**
+   ```bash
+   composer install
+   npm install
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+3. **Salin file environment & generate key**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-## Contributing
+4. **Siapkan database & jalankan migrasi**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. **Jalankan server pengembangan**
+   ```bash
+   php artisan serve
+   ```
+   Buka `http://127.0.0.1:8000` di browser.
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## ☁️ Deployment (Vercel + Neon PostgreSQL)
 
-## Security Vulnerabilities
+Proyek ini sudah dikonfigurasi untuk berjalan di Vercel menggunakan [vercel.json](vercel.json) dan [api/index.php](api/index.php).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Environment Variables yang perlu diatur di Vercel:
+- `APP_KEY` & `APP_URL`
+- `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT=5432`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`
+- `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` *(opsional, untuk Login Google)*
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📄 Lisensi
+
+Proyek ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).
